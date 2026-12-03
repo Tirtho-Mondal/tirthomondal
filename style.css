@@ -287,7 +287,7 @@ h3 {
   font-weight: 400;
 }
 .cites {
-  color: #0b2a66;
+  color: var(--tag);
   font-weight: 700;
 }
 .section h3 {
