@@ -232,6 +232,10 @@ h3 {
   color: var(--text);
   font-weight: 600;
 }
+.seeking {
+  color: var(--tag);
+  font-weight: 600;
+}
 .email {
   margin-top: 0.6rem;
 }
@@ -324,6 +328,25 @@ h3 {
 }
 .bullets li {
   margin-bottom: 0.15rem;
+}
+
+/* ---------- News ---------- */
+.news li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.news-date {
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 400px) {
+  .news li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 /* ---------- Publications ---------- */
