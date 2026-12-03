@@ -91,12 +91,17 @@
     <!-- ================= Research interests ================= -->
     <section id="research" class="section">
       <h2>Research Interests</h2>
+      <h3>Optimization &amp; Game Theory <span class="h3-note">(main focus)</span></h3>
       <ul class="list">
-        <li><strong>Optimization &amp; Game Theory for Scheduling.</strong> Game-theoretic, bilevel, and multi-objective methods for the Flexible Job-Shop Scheduling Problem. This is my main line of research and the topic of my thesis. <span class="muted">(Thesis; ICCIT 2026, oral; under review at EJOR)</span></li>
-        <li><strong>Emergency Ambulance Route Optimization.</strong> Planning ambulance routes that reach patients and get them to a hospital as quickly as possible. <span class="muted">(Ongoing)</span></li>
-        <li><strong>Machine Learning for Audio.</strong> Identifying bird species of the Bangladesh Sundarbans from their sounds by fusing complementary audio features and embeddings. <span class="muted">(Two manuscripts under review)</span></li>
-        <li><strong>Computer Vision for Accessibility.</strong> Offline, phone-based navigation for blind and low-vision users using monocular depth estimation and path planning. <span class="muted">(arXiv preprint, 2025)</span></li>
-        <li><strong>Natural Language Processing for Banglish.</strong> Classifying social-media comments as positive or negative when they are written in Banglish: Bengali typed in the Latin alphabet, often mixed with English. <span class="muted">(Ongoing)</span></li>
+        <li><strong>Flexible Job-Shop Scheduling.</strong> Game-theoretic, bilevel, and multi-objective methods for the Flexible Job-Shop Scheduling Problem. This is the topic of my thesis. <span class="muted">(Thesis; ICCIT 2026, oral; under review at EJOR)</span></li>
+        <li><strong>Emergency Ambulance Routing.</strong> Planning ambulance routes that reach patients and get them to a hospital as quickly as possible. <span class="muted">(Ongoing)</span></li>
+      </ul>
+      <h3>Applied Machine Learning</h3>
+      <ul class="list">
+        <li><strong>Bird Sound Classification.</strong> Identifying bird species of the Bangladesh Sundarbans from their sounds by fusing complementary audio features and embeddings. <span class="muted">(Two manuscripts under review)</span></li>
+        <li><strong>Vision for Accessibility.</strong> Offline, phone-based navigation for blind and low-vision users using monocular depth estimation and path planning. <span class="muted">(arXiv preprint, 2025)</span></li>
+        <li><strong>Medical Image Segmentation.</strong> Segmenting skin lesions in dermoscopic images to support early detection of skin cancer. <span class="muted">(Ongoing)</span></li>
+        <li><strong>Sentiment Analysis for Banglish.</strong> Classifying social-media comments as positive or negative when they are written in Banglish: Bengali typed in the Latin alphabet, often mixed with English. <span class="muted">(Ongoing)</span></li>
       </ul>
     </section>
 
@@ -107,14 +112,42 @@
       <h3>Accepted</h3>
       <ol class="pubs">
         <li class="pub">
-          <div class="pub-title">Sacrifice-Guided Compromise Selection for the Multi-Objective Flexible Job-Shop Scheduling Problem</div>
+          <div class="pub-title"><a href="publication/ICCIT_SGCS_2026.pdf" target="_blank" rel="noopener">Sacrifice-Guided Compromise Selection for the Multi-Objective Flexible Job-Shop Scheduling Problem</a></div>
           <div><span class="nowrap"><strong>Tirtho Mondal</strong></span>, <span class="nowrap">M. A. H. Akhand</span>, <span class="nowrap">N. Siddique</span></div>
           <div><em>29th International Conference on Computer and Information Technology (ICCIT 2026), Cox's Bazar, Bangladesh</em><span class="tag">Oral</span></div>
+          <div class="links small-links">
+            <span class="nowrap"><a href="publication/ICCIT_SGCS_2026.pdf" target="_blank" rel="noopener">pdf</a><span class="sep"> /</span></span>
+            <span class="nowrap"><button type="button" class="toggle" data-target="abs-sgcs" aria-expanded="false">abstract</button><span class="sep"> /</span></span>
+            <span class="nowrap"><button type="button" class="toggle" data-target="bib-sgcs" aria-expanded="false">bibtex</button></span>
+          </div>
+          <p id="abs-sgcs" class="extra abstract" hidden>Multi-objective flexible job-shop scheduling (FJSP) commonly produces a Pareto set rather than a single executable schedule, leaving a distinct post-Pareto compromise-selection problem. Existing selectors generally depend on fixed weights or externally supplied preferences and therefore cannot respond to objective sacrifice observed at the currently selected solution. This paper proposes Sacrifice-Guided Compromise Selection (SGCS), an adaptive same-front decision framework. SGCS quantifies front-relative sacrifice using the Objective Sacrifice Score (OSS), feeds the observed sacrifice back into objective weights over a fixed horizon, and uses trajectory-average weights for deterministic terminal selection. Evaluation is conducted on the Brandimarte MK01–MK10 and Kacem K1–K4 benchmarks with five fixed seeds per instance, producing 70 saved Pareto fronts; all selectors are replayed on identical fronts, and the analysis is repeated on larger NSGA-II archive fronts and on SPEA2 fronts. SGCS achieves a mean normalized ideal distance of 0.600, compared with 0.684 for the strongest external selector, and reduces maximum regret by 25.8% and utility dispersion by 48.1%. Across 1,120 paired comparisons with external, TOPSIS, and knee-point selectors on four front sources, SGCS records no loss and ranks first on every source; it also reaches the ideal-distance-optimal schedule in 65 of 70 fronts without optimizing that criterion. Sacrifice feedback significantly improves on static weights, lowering maximum regret by 7.8% and dispersion by 25.3% on Brandimarte. All 70 terminal schedules pass feasibility, objective-recomputation, and independent replay checks. These results show that SGCS improves equal-priority compromise selection without modifying Pareto-front generation, while preserving a reproducible and auditable decision process.</p>
+          <pre id="bib-sgcs" class="extra bibtex" hidden>@inproceedings{mondal2026sgcs,
+  title={Sacrifice-Guided Compromise Selection for the Multi-Objective Flexible Job-Shop Scheduling Problem},
+  author={Mondal, Tirtho and Akhand, M. A. H. and Siddique, Nazmul},
+  booktitle={Proceedings of the 29th International Conference on Computer and Information Technology (ICCIT)},
+  address={Cox's Bazar, Bangladesh},
+  year={2026},
+  publisher={IEEE}
+}</pre>
         </li>
         <li class="pub">
-          <div class="pub-title">Risk-Adaptive Late-Binding Selective Decryption Framework for Controlling Sensitive Data Exposure in Secure Systems</div>
+          <div class="pub-title"><a href="publication/ICCIT_RALB_2026.pdf" target="_blank" rel="noopener">Risk-Adaptive Late-Binding Selective Decryption Framework for Controlling Sensitive Data Exposure in Secure Systems</a></div>
           <div><span class="nowrap">F. Mahmud</span>, <span class="nowrap"><strong>Tirtho Mondal</strong></span>, <span class="nowrap">M. A. H. Akhand</span>, <span class="nowrap">M. A. S. Kamal</span></div>
           <div><em>29th International Conference on Computer and Information Technology (ICCIT 2026), Cox's Bazar, Bangladesh</em><span class="tag">Oral</span></div>
+          <div class="links small-links">
+            <span class="nowrap"><a href="publication/ICCIT_RALB_2026.pdf" target="_blank" rel="noopener">pdf</a><span class="sep"> /</span></span>
+            <span class="nowrap"><button type="button" class="toggle" data-target="abs-ralb" aria-expanded="false">abstract</button><span class="sep"> /</span></span>
+            <span class="nowrap"><button type="button" class="toggle" data-target="bib-ralb" aria-expanded="false">bibtex</button></span>
+          </div>
+          <p id="abs-ralb" class="extra abstract" hidden>Sensitive database fields may be decrypted earlier than necessary during backend processing, increasing plaintext exposure even when a request is legitimately authorized. Existing encryption and access-control mechanisms primarily protect stored data or determine authorized access, but they do not necessarily provide a separate post-authorization control over when and how much protected information is materialized as plaintext. This paper proposes a Risk-Adaptive Late-Binding (RALB) selective decryption framework that keeps protected fields encrypted after object-relational mapping (ORM) retrieval and performs decryption only after mandatory security checks and contextual risk evaluation. Transparent Data Encryption (TDE) protects database storage at rest, while application-level encryption (ALE) preserves sensitive fields as ciphertext until the RALB policy decision. A context builder constructs trusted server-derived features, an ML-based predictor estimates LOW, MEDIUM, or HIGH exposure risk, and a policy engine maps the predicted class to full authorized-field decryption, partial decryption with masking, or denial, respectively. The framework was evaluated using a synthetic dataset of 10,000 access events with six raw contextual features labeled by a fixed reference policy. Random Forest and JRip both achieved 98.00% accuracy and a weighted F1-score of 0.980, with macro-F1 scores of 0.947 and 0.945, respectively. Both achieved a HIGH-class recall of 0.935, giving a conservative CUR upper bound of 0.065. The results show that the predefined exposure-risk policy can be approximated accurately. A NestJS and PostgreSQL prototype with AES-256-GCM field encryption and policy-based selective decryption was manually tested locally through its REST APIs using Postman. Production deployment and quantitative runtime exposure evaluation remain future work.</p>
+          <pre id="bib-ralb" class="extra bibtex" hidden>@inproceedings{mahmud2026ralb,
+  title={Risk-Adaptive Late-Binding Selective Decryption Framework for Controlling Sensitive Data Exposure in Secure Systems},
+  author={Mahmud, Faiyaz and Mondal, Tirtho and Akhand, M. A. H. and Kamal, Md Abdus Samad},
+  booktitle={Proceedings of the 29th International Conference on Computer and Information Technology (ICCIT)},
+  address={Cox's Bazar, Bangladesh},
+  year={2026},
+  publisher={IEEE}
+}</pre>
         </li>
       </ol>
 
