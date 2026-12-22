@@ -3,7 +3,6 @@
    2. abstract / bibtex toggles on publications
    3. Highlight the current section in the nav while scrolling
    4. Footer year
-   5. Sliding gallery (right to left)
    The page works fully without JavaScript; this only adds conveniences. */
 
 (function () {
@@ -134,64 +133,4 @@
   /* ---------- 4. Footer year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
-
-  /* ---------- 5. Sliding gallery ----------
-     Copies the photos enough times that the strip can slide by half its
-     width and loop with no gap. Without JavaScript (or with reduced motion)
-     the gallery stays a still, horizontally scrollable strip. */
-  var gallery = document.querySelector(".gallery");
-  var track = gallery && gallery.querySelector(".gallery-track");
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  if (gallery && track) {
-    var originals = Array.prototype.slice.call(track.children);
-    var SPEED = 40; // pixels per second
-
-    var buildGallery = function () {
-      // Start again from the original photos.
-      gallery.classList.remove("is-moving");
-      while (track.children.length > originals.length) track.removeChild(track.lastChild);
-      if (still.matches) return;
-
-      var setWidth = track.scrollWidth;
-      if (!setWidth) return;
-      // Copies needed: an even number, with half the strip at least as wide as the view.
-      var copies = Math.max(2, Math.ceil((2 * gallery.clientWidth) / setWidth));
-      if (copies % 2) copies += 1;
-
-      for (var c = 1; c < copies; c++) {
-        originals.forEach(function (fig) {
-          var clone = fig.cloneNode(true);
-          clone.setAttribute("aria-hidden", "true");
-          clone.querySelectorAll("a").forEach(function (a) {
-            a.setAttribute("tabindex", "-1");
-          });
-          track.appendChild(clone);
-        });
-      }
-      var distance = (setWidth * copies) / 2;
-      gallery.style.setProperty("--gallery-duration", distance / SPEED + "s");
-      gallery.classList.add("is-moving");
-    };
-
-    // Wait for the images so their widths are known.
-    var pending = 0;
-    originals.forEach(function (fig) {
-      var img = fig.querySelector("img");
-      if (img && !img.complete) {
-        pending++;
-        img.loading = "eager";
-        img.addEventListener("load", function () { if (--pending === 0) buildGallery(); });
-        img.addEventListener("error", function () { if (--pending === 0) buildGallery(); });
-      }
-    });
-    if (!pending) buildGallery();
-
-    var resizeTimer = null;
-    window.addEventListener("resize", function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(buildGallery, 200);
-    });
-    if (still.addEventListener) still.addEventListener("change", buildGallery);
-  }
 })();

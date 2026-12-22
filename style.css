@@ -509,18 +509,30 @@ h3 {
   }
 }
 
-/* ---------- Gallery (right-to-left sliding strip) ---------- */
+/* ---------- Gallery (right-to-left sliding strip, pure CSS) ----------
+   The photos appear twice in the HTML; the track slides left by half its
+   width (one full set), then jumps back to the start, which looks identical. */
 .gallery {
-  overflow-x: auto;
-  padding-bottom: 0.25rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 .gallery-track {
   display: flex;
   width: max-content;
+  animation: gallery-slide 50s linear infinite;
+}
+.gallery:hover .gallery-track,
+.gallery:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+@keyframes gallery-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 .gallery figure {
   margin: 0;
-  padding-right: 1.25rem; /* spacing kept inside each item so copies line up seamlessly */
+  padding-right: 1.25rem; /* spacing kept inside each item so both copies line up exactly */
   flex-shrink: 0;
 }
 .gallery img {
@@ -540,31 +552,12 @@ h3 {
   font-size: 0.9rem;
   line-height: 1.45;
 }
-/* script.js adds .is-moving after copying the items enough times to loop */
-.gallery.is-moving {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-}
-.gallery.is-moving .gallery-track {
-  animation: gallery-slide var(--gallery-duration, 30s) linear infinite;
-}
-.gallery.is-moving:hover .gallery-track,
-.gallery.is-moving:focus-within .gallery-track {
-  animation-play-state: paused;
-}
-@keyframes gallery-slide {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 @media (max-width: 640px) {
   .gallery img {
     height: 180px;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gallery.is-moving .gallery-track {
-    animation: none;
+  .gallery-track {
+    animation-duration: 40s;
   }
 }
 @media print {
