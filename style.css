@@ -509,21 +509,23 @@ h3 {
   }
 }
 
-/* ---------- Gallery ---------- */
+/* ---------- Gallery (right-to-left sliding strip) ---------- */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+.gallery-track {
+  display: flex;
+  width: max-content;
 }
 .gallery figure {
   margin: 0;
+  padding-right: 1.25rem; /* spacing kept inside each item so copies line up seamlessly */
+  flex-shrink: 0;
 }
 .gallery img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: 230px;
+  width: auto;
   border-radius: 6px;
   border: 1px solid var(--rule);
 }
@@ -531,14 +533,38 @@ h3 {
   border-color: var(--link);
 }
 .gallery figcaption {
+  width: 0;
+  min-width: 100%; /* wrap the caption to the image's width */
   margin-top: 0.4rem;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.45;
 }
+/* script.js adds .is-moving after copying the items enough times to loop */
+.gallery.is-moving {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.gallery.is-moving .gallery-track {
+  animation: gallery-slide var(--gallery-duration, 30s) linear infinite;
+}
+.gallery.is-moving:hover .gallery-track,
+.gallery.is-moving:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+@keyframes gallery-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 @media (max-width: 640px) {
-  .gallery {
-    grid-template-columns: 1fr;
+  .gallery img {
+    height: 180px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery.is-moving .gallery-track {
+    animation: none;
   }
 }
 @media print {
