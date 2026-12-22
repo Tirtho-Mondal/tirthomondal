@@ -520,11 +520,13 @@ h3 {
 .gallery-track {
   display: flex;
   width: max-content;
-  animation: gallery-slide 50s linear infinite;
+  animation: gallery-slide 35s linear infinite;
 }
-.gallery:hover .gallery-track,
-.gallery:focus-within .gallery-track {
-  animation-play-state: paused;
+/* Pause under a mouse pointer only: on touch screens a tap would leave it stuck paused */
+@media (hover: hover) and (pointer: fine) {
+  .gallery:hover .gallery-track {
+    animation-play-state: paused;
+  }
 }
 @keyframes gallery-slide {
   from { transform: translateX(0); }
@@ -557,7 +559,7 @@ h3 {
     height: 180px;
   }
   .gallery-track {
-    animation-duration: 40s;
+    animation-duration: 28s;
   }
 }
 @media print {
