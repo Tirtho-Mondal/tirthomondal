@@ -289,6 +289,7 @@ h3 {
 .cites {
   color: var(--tag);
   font-weight: 700;
+  white-space: nowrap;
 }
 .section h3 {
   font-size: 1.05rem;
@@ -362,7 +363,9 @@ h3 {
   font-weight: 700;
 }
 .tag {
-  margin-left: 0.5rem;
+  display: block;
+  white-space: nowrap;
+  margin-top: 0.1rem;
   color: var(--tag);
   font-weight: 700;
   font-size: 0.9rem;
