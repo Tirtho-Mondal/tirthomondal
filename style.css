@@ -468,6 +468,42 @@ h3 {
     padding: 0.55rem 0.75rem;
   }
 }
+/* ---------- Computer screens ----------
+   Same single column that most US and European faculty pages use
+   (name, photo, links and bio at the top, then the sections), only a little
+   wider with slightly larger text so it does not look tiny on big monitors. */
+@media screen and (min-width: 1200px) {
+  body {
+    font-size: 17px;
+  }
+  .wrap,
+  .nav-menu {
+    max-width: 920px;
+  }
+  .photo img {
+    width: 180px;
+    height: 240px;
+  }
+  main .gallery img { /* beats the base gallery rule further down */
+    height: 250px;
+  }
+}
+@media screen and (min-width: 1800px) {
+  body {
+    font-size: 18px;
+  }
+  .wrap,
+  .nav-menu {
+    max-width: 980px;
+  }
+  .nav-inner {
+    height: 54px;
+    font-size: 15.5px;
+  }
+  html {
+    scroll-padding-top: 70px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .burger span { transition: none; }
