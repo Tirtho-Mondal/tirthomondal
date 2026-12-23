@@ -528,6 +528,24 @@ h3 {
     animation-play-state: paused;
   }
 }
+/* With JavaScript, script.js moves the strip instead, so it can be dragged
+   with the mouse or a finger; it keeps sliding in the direction of the drag. */
+.gallery.is-draggable {
+  cursor: grab;
+  touch-action: pan-y; /* vertical swipes still scroll the page */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.gallery.is-draggable.is-dragging {
+  cursor: grabbing;
+}
+.gallery.is-draggable .gallery-track {
+  animation: none;
+  will-change: transform;
+}
+.gallery.is-draggable img {
+  -webkit-user-drag: none;
+}
 @keyframes gallery-slide {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
