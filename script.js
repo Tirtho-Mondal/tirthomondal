@@ -4,6 +4,7 @@
    3. Highlight the current section in the nav while scrolling
    4. Draggable gallery strip (drag changes its direction)
    5. Footer year
+   6. Email links (address is assembled here so it is not in the HTML)
    The page works fully without JavaScript; this only adds conveniences. */
 
 (function () {
@@ -243,4 +244,12 @@
   /* ---------- 5. Footer year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- 6. Email links ---------- */
+  document.querySelectorAll("a.js-email").forEach(function (a) {
+    var addr = a.getAttribute("data-u") + "@" + a.getAttribute("data-d");
+    var q = a.getAttribute("data-q");
+    a.href = "mailto:" + addr + (q ? "?" + q : "");
+    if (!q) a.textContent = addr;
+  });
 })();
