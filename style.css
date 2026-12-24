@@ -218,12 +218,21 @@ h3 {
   display: flex;
   flex-direction: row-reverse; /* photo on the left, details beside it */
   gap: 2.25rem;
-  align-items: center;
+  align-items: stretch;
   justify-content: flex-end;
   padding: 2.75rem 0 1rem;
 }
+/* Text block is exactly as tall as the photo: the name starts at the photo's
+   top edge and the links end at its bottom edge. */
 .header-text {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (min-width: 641px) {
+  .header .name { margin-top: -0.17em; }
+  .header .links { margin-bottom: -0.45em; }
 }
 .name {
   font-size: clamp(1.85rem, 1.4rem + 2vw, 2.4rem);
@@ -363,10 +372,10 @@ h3 {
 .pub strong {
   font-weight: 700;
 }
-.tag {
-  display: block;
+.tag { /* award, on the venue line; moves down as one piece if there is no room */
+  display: inline-block;
   white-space: nowrap;
-  margin-top: 0.1rem;
+  margin-left: 0.35rem;
   color: var(--tag);
   font-weight: 700;
   font-size: 0.9rem;
@@ -428,6 +437,7 @@ h3 {
   .header {
     flex-direction: column-reverse;
     align-items: center;
+    gap: 1.25rem;
     text-align: center;
     padding-top: 2rem;
   }
@@ -453,6 +463,9 @@ h3 {
   }
   .date {
     white-space: normal;
+  }
+  .tag {
+    margin-left: 0;
   }
   .bullets {
     padding-left: 1.1rem;
@@ -597,9 +610,14 @@ h3 {
 .gallery img {
   height: 230px;
   width: auto;
+  aspect-ratio: 4 / 3; /* every photo gets the same frame; a click opens the full photo */
+  object-fit: cover;
   border-radius: 6px;
   border: 1px solid var(--rule);
 }
+.gallery img[src*="at-venue"] { object-position: 50% 20%; }
+.gallery img[src*="sgcs-presentation"] { object-position: 50% 61%; }
+.gallery img[src*="certificate.jpg"] { object-fit: contain; background: #fff; }
 .gallery a:hover img {
   border-color: var(--link);
 }
