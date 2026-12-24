@@ -69,6 +69,12 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+p,
+li,
+.pub-title,
+.row-title {
+  text-wrap: pretty; /* no single word left alone on the last line */
+}
 a {
   color: var(--link);
   text-decoration: none;
@@ -210,10 +216,11 @@ h3 {
 /* ---------- Header ---------- */
 .header {
   display: flex;
-  gap: 2rem;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 2.75rem 0 1.25rem;
+  flex-direction: row-reverse; /* photo on the left, details beside it */
+  gap: 2.25rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2.75rem 0 1rem;
 }
 .header-text {
   min-width: 0;
@@ -233,7 +240,7 @@ h3 {
   font-weight: 600;
 }
 .seeking {
-  color: var(--tag);
+  color: var(--text);
   font-weight: 600;
 }
 .email {
@@ -256,15 +263,11 @@ h3 {
 /* ---------- Bio ---------- */
 .bio p {
   margin-top: 0.85rem;
-  text-align: justify;
-  -webkit-hyphens: auto;
-  hyphens: auto;
 }
 .bio .callout {
-  border-left: 3px solid var(--tag);
-  background: #faf7f5;
-  padding: 0.6rem 0.9rem;
-  text-align: left;
+  border-left: 3px solid var(--link);
+  background: #f6f7f9;
+  padding: 0.65rem 1rem;
 }
 
 /* ---------- Sections ---------- */
@@ -287,14 +290,12 @@ h3 {
   font-weight: 400;
 }
 .cites {
-  color: var(--tag);
-  font-weight: 700;
+  color: var(--muted);
   white-space: nowrap;
 }
 .section h3 {
-  font-size: 1.05rem;
-  color: var(--muted);
-  margin: 1.1rem 0 0.5rem;
+  font-size: 1.1rem;
+  margin: 1.4rem 0 0.5rem;
 }
 .h3-note {
   font-family: var(--sans);
@@ -353,14 +354,6 @@ h3 {
 /* ---------- Publications ---------- */
 .pub {
   margin-bottom: 1.1rem;
-}
-/* Award-winning paper: soft highlight, text stays aligned with the others */
-.pub-featured {
-  margin-left: -0.9rem;
-  margin-right: -0.9rem;
-  padding: 0.6rem 0.9rem;
-  background: #fdf8e7;
-  border-radius: 6px;
 }
 .pub-title {
   font-weight: 600;
@@ -442,9 +435,6 @@ h3 {
     width: 140px;
     height: 187px;
   }
-  .bio p {
-    text-align: left;
-  }
   .links {
     line-height: 2.1;
   }
@@ -452,6 +442,8 @@ h3 {
     margin-top: 2rem;
   }
   .section h2 {
+    flex-wrap: wrap; /* side note drops to its own line when it does not fit */
+    gap: 0 1rem;
     font-size: 1.3rem;
   }
   .row-head,
@@ -489,7 +481,7 @@ h3 {
   }
   .wrap,
   .nav-menu {
-    max-width: 920px;
+    max-width: 868px;
   }
   .photo img {
     width: 180px;
@@ -505,7 +497,7 @@ h3 {
   }
   .wrap,
   .nav-menu {
-    max-width: 980px;
+    max-width: 920px;
   }
   .nav-inner {
     height: 54px;
