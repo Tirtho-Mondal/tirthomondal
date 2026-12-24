@@ -354,6 +354,14 @@ h3 {
 .pub {
   margin-bottom: 1.1rem;
 }
+/* Award-winning paper: soft highlight, text stays aligned with the others */
+.pub-featured {
+  margin-left: -0.9rem;
+  margin-right: -0.9rem;
+  padding: 0.6rem 0.9rem;
+  background: #fdf8e7;
+  border-radius: 6px;
+}
 .pub-title {
   font-weight: 600;
   line-height: 1.4;
